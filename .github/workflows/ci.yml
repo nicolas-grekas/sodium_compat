@@ -27,8 +27,10 @@ jobs:
 
       - name: Install ext-pqcrypto
         if: matrix.ext-pqcrypto
+        env:
+          COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ github.token }}"}}'
         run: |
-          sudo "$(command -v pie)" install --with-php-config="$(command -v php-config)" paragonie/ext-pqcrypto
+          sudo --preserve-env=COMPOSER_AUTH "$(command -v pie)" install --with-php-config="$(command -v php-config)" paragonie/ext-pqcrypto
           php -m | grep pqcrypto
 
       - name: Install Composer dependencies
