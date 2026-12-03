@@ -28,7 +28,7 @@ jobs:
       - name: Install ext-pqcrypto
         if: matrix.ext-pqcrypto
         run: |
-          pie install paragonie/ext-pqcrypto
+          sudo "$(command -v pie)" install --with-php-path="$(command -v php)" paragonie/ext-pqcrypto
           php -m | grep pqcrypto
 
       - name: Install Composer dependencies
