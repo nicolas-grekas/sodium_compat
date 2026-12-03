@@ -4,12 +4,13 @@ on: [push]
 
 jobs:
   moderate-modern:
-    name: PHP ${{ matrix.php-versions }} Test on ${{ matrix.operating-system }}
+    name: PHP ${{ matrix.php-versions }} Test on ${{ matrix.operating-system }} ${{ matrix.ext-pqcrypto && '(ext-pqcrypto)' || '' }}
     runs-on: ${{ matrix.operating-system }}
     strategy:
       matrix:
         operating-system: ['ubuntu-latest']
         php-versions: ['8.1', '8.2', '8.3', '8.4', '8.5']
+        ext-pqcrypto: [false, true]
 
     steps:
       - name: Checkout
@@ -22,6 +23,13 @@ jobs:
           extensions: mbstring, intl, sodium
           ini-values: error_reporting=-1, display_errors=On
           coverage: none
+          tools: pie
+
+      - name: Install ext-pqcrypto
+        if: matrix.ext-pqcrypto
+        run: |
+          pie install paragonie/ext-pqcrypto
+          php -m | grep pqcrypto
 
       - name: Install Composer dependencies
         uses: "ramsey/composer-install@v3"
